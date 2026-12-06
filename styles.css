@@ -1,0 +1,304 @@
+:root {
+  --paper: #f6f3ec;
+  --card: #fffcf7;
+  --ink: #1c1915;
+  --muted: #3f3a34;
+  --faint: #6e675e;
+  --line: #e3dcd1;
+  --accent: #145860;
+  --accent-ink: #f4fbfb;
+  --accent-soft: #e3f1f2;
+  --miss: #8d3e34;
+  --shadow: 0 12px 32px color-mix(in oklab, var(--ink) 8%, transparent);
+  --lift: 0 16px 28px color-mix(in oklab, var(--ink) 18%, transparent);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "WenQuanYi Zen Hei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button { font: inherit; color: inherit; }
+
+button:not(:disabled) { cursor: pointer; }
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app { min-height: 100dvh; }
+
+.shell {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px 32px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lead { margin: 8px 0 0; font-weight: 700; }
+.lead small, .note { display: block; color: var(--faint); font-weight: 700; }
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.steps span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.pic-card, .level-card, .tool, .btn, .back {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.pic-card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.pic-card img, .level-art img, .peek img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: white;
+}
+
+.pic-card strong { margin-top: 8px; font-size: 1.05rem; }
+.pic-card em { color: var(--faint); font-style: normal; font-weight: 700; }
+
+.back, .tool, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.level-layout {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (min-width: 800px) {
+  .level-layout { grid-template-columns: 280px 1fr; align-items: start; }
+}
+
+.level-art img { height: auto; max-height: 420px; object-fit: contain; border-radius: 20px; }
+
+.level-choices { display: grid; gap: 12px; }
+
+.level-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  text-align: left;
+}
+
+.level-card strong, .level-card em, .level-card small { display: block; }
+.level-card em { color: var(--muted); font-style: normal; font-weight: 700; }
+.level-card small { color: var(--faint); }
+
+.mini {
+  display: grid;
+  gap: 3px;
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.mini i {
+  display: block;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.play {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: max(12px, env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.play-top, .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.play-top h1 { font-size: 1.25rem; }
+.stats { margin: 0; color: var(--muted); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.tool[aria-pressed="true"], .btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.play-body { flex: 1; min-height: 0; display: flex; }
+
+.table {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 16%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 38%),
+    #fff;
+  touch-action: none;
+}
+
+.jig {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  touch-action: none;
+  transition: left 0.16s var(--ease), top 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.jig.is-loose { box-shadow: var(--shadow); transform: rotate(var(--rot)); }
+.jig.is-joined { box-shadow: none; transform: none; }
+.jig.is-drag { z-index: 40 !important; transition: none; box-shadow: var(--lift); }
+.jig.is-hint { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in oklab, var(--ink) 42%, transparent);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--lift);
+}
+
+.sheet h2 { margin: 0; font-size: 1.6rem; }
+.sheet p { margin: 8px 0 0; color: var(--muted); font-weight: 700; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sheet-actions .btn { flex: 1 1 120px; }
+
+img.peek {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(58dvh, 520px);
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: white;
+}
+
+.score-row { display: flex; gap: 24px; margin: 16px 0 0; }
+.score-row dt { color: var(--faint); font-size: 0.85rem; }
+.score-row dd { margin: 0; font-size: 1.5rem; font-weight: 800; }
+
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c);
+  animation: fall 1s var(--ease) var(--delay) both;
+}
+
+@keyframes fall {
+  to { opacity: 0; transform: translateY(46vh) rotate(160deg); }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
